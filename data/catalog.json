@@ -4095,10 +4095,37 @@
           "title": "Глубокий коричневый оттенок и роскошная пушистая фактура для тёплых, , базовых зимних образов",
           "material": "",
           "details": []
+        },
+        {
+          "files": [
+            "/assets/images/IMG_20261210_225249 — копия.jpg",
+            "/assets/images/IMG_20261210_225250.jpg",
+            "/assets/images/IMG_20261210_225251.jpg",
+            "/assets/images/IMG_20261210_225252 — копия.jpg",
+            "/assets/images/IMG_20261210_225253 — копия.jpg",
+            "/assets/images/IMG_20261210_225255 — копия.jpg"
+          ],
+          "id": "mokko",
+          "label": "ЭКОШУБА ПОД ПЕСЕЦ «ДЫМЧАТЫЙ ТАУП»",
+          "available": true,
+          "price": "8.990 ₽",
+          "oldPrice": "",
+          "length": "",
+          "sizes": [
+            "42",
+            "44",
+            "46",
+            "48"
+          ],
+          "video": "",
+          "name": "Дымчатый Тауп",
+          "title": "Экошуба в изысканном оттенке дымчатый тауп — сочетание эстетики дорогого меха и непринуждённой элегантности.",
+          "material": "",
+          "details": []
         }
       ],
       "hidden": false,
-      "id": "fur-arctic-white-26",
+      "id": "ekoshuba-pod-pesca-fur",
       "name": "Коллекция «Faux Fox Luxe» — экошубы под песца",
       "title": "Экошуба под песца утепленная — до −25 °C",
       "subtitle": "",
