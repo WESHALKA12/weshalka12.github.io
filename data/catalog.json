@@ -4482,6 +4482,31 @@
           "title": "Коричневая шуба — классический благородный оттенок, который придаёт образу уют и изысканность.",
           "material": "",
           "details": []
+        },
+        {
+          "files": [
+            "/assets/images/IMG_20261210_235706.jpg",
+            "/assets/images/IMG_20261210_235707.jpg",
+            "/assets/images/IMG_20261210_235705 (1).jpg",
+            "/assets/images/IMG_20261210_235705.jpg",
+            "/assets/images/IMG_20261210_235704.jpg",
+            "/assets/images/IMG_20261210_235703.jpg"
+          ],
+          "id": "beige",
+          "label": "Темно-бежевый",
+          "available": true,
+          "price": "",
+          "oldPrice": "",
+          "length": "",
+          "sizes": [
+            "44",
+            "46"
+          ],
+          "video": "/assets/images/VID_20261211_004632.mp4",
+          "name": "",
+          "title": "",
+          "material": "",
+          "details": []
         }
       ],
       "hidden": false,
