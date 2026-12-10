@@ -3866,32 +3866,60 @@
       "colors": [
         {
           "files": [
-            "/assets/images/catalog/winter/fur-coats/fur-arctic-lux-beige/beige/fur-arctic-lux-beige-beige-01.jpg",
-            "/assets/images/catalog/winter/fur-coats/fur-arctic-lux-beige/beige/fur-arctic-lux-beige-beige-02.jpg",
-            "/assets/images/catalog/winter/fur-coats/fur-arctic-lux-beige/beige/fur-arctic-lux-beige-beige-03.jpg",
-            "/assets/images/catalog/winter/fur-coats/fur-arctic-lux-beige/beige/fur-arctic-lux-beige-beige-04.jpg",
-            "/assets/images/catalog/winter/fur-coats/fur-arctic-lux-beige/beige/fur-arctic-lux-beige-beige-05.jpg",
-            "/assets/images/catalog/winter/fur-coats/fur-arctic-lux-beige/beige/fur-arctic-lux-beige-beige-06.jpg",
-            "/assets/images/catalog/winter/fur-coats/fur-arctic-lux-beige/beige/fur-arctic-lux-beige-beige-07.jpg"
+            "/assets/images/IMG_20261210_194625 (1).jpg",
+            "/assets/images/IMG_20261210_194625.jpg",
+            "/assets/images/IMG_20261210_194624.jpg",
+            "/assets/images/IMG_20261210_194626 (1).jpg",
+            "/assets/images/IMG_20261210_194625.jpg"
           ],
-          "id": "beige",
-          "label": "Бежевый",
-          "available": false,
-          "price": "",
+          "id": "milk",
+          "label": "белый",
+          "available": true,
+          "price": "17.990 ₽",
           "oldPrice": "",
-          "length": "",
-          "sizes": [],
-          "video": "",
-          "name": "БЕЖЕВЫЙ ПОД ПЕСЦА",
-          "title": "",
+          "length": "80 см",
+          "sizes": [
+            "42",
+            "44",
+            "46"
+          ],
+          "video": "/assets/images/VID_20261210_194821.mp4",
+          "name": "",
+          "title": "Белая шуба — элегантный и нежный вариант для создания эффектных зимних образов.",
+          "material": "",
+          "details": []
+        },
+        {
+          "files": [
+            "/assets/images/IMG_20261210_195021 (1).jpg",
+            "/assets/images/IMG_20261210_195022.jpg",
+            "/assets/images/IMG_20261210_195020 (1).jpg",
+            "/assets/images/IMG_20261210_195021.jpg",
+            "/assets/images/IMG_20261210_195020.jpg",
+            "/assets/images/IMG_20261210_195019.jpg"
+          ],
+          "id": "brown",
+          "label": "коричневый",
+          "available": true,
+          "price": "17. 990 ₽",
+          "oldPrice": "",
+          "length": "80 см",
+          "sizes": [
+            "42",
+            "44",
+            "46"
+          ],
+          "video": "/assets/images/VID_20261210_194816.mp4",
+          "name": "",
+          "title": "Коричневая шуба — классический благородный оттенок, который придаёт образу уют и изысканность.",
           "material": "",
           "details": []
         }
       ],
       "hidden": false,
-      "id": "fur-arctic-lux-beige",
-      "name": "ШИКАРНАЯ ЭКОШУБА ПОД ПЕСЦА",
-      "title": "Шикарная Экошуба под песца зимняя",
+      "id": "zimnyaya-ekoshuba-pod-norku-80-sm-stoika",
+      "name": "Женская тёплая шуба под норку 80 см с воротником-стойкой",
+      "title": "Белый | Бежевый | Коричневый | Финский утеплитель Termoffin | До −20°C",
       "subtitle": "",
       "badge": "",
       "groups": [
@@ -3902,22 +3930,22 @@
       "silhouette": "",
       "winter": true,
       "season": "Зимняя, до −20 °C",
-      "price": "6 990 ₽",
+      "price": "17 990 ₽",
       "oldPrice": "",
       "material": "",
-      "length": "65 см",
+      "length": "80 см",
       "sizes": [
         "42",
         "44",
         "46",
         "48"
       ],
-      "description": "Актуальная модель 2026–2027. Бежевая шубка под песца в укороченной длине — сегодня это универсально, стильно, удобно. Надев её, вы сразу соберёте свой образ. Воротник английский, можно застегнуть полностью. Мех мягкий, тёплый, комфортный в носке, с утеплителем по всей шубке.",
+      "description": "ЗИМНЯЯ ЭКОШУБА ПОД НОРКУ MAXI 80 СМ 🤍\n\nБелый | Бежевый | Коричневый | Финский утеплитель Termoffin | До −20°C\n\n\nБлагородная эстетика меха. Женственный силуэт. Максимум тепла и комфорта.\n\nЭкошуба под норку — сочетание премиальной эстетики, актуального дизайна и продуманного комфорта.\n\nБлагородная фактура меха под норку, лаконичный прямой крой и актуальный воротник-стойка создают изысканный силуэт.\n\nПояс в комплекте позволяет подчеркнуть талию и менять настроение образа — от расслабленного до более женственного и элегантного.\n\nМодель не только эффектная, но и очень тёплая. Внутри — финский утеплитель Termoffin, обеспечивающий комфорт в холодный зимний сезон.\n\nХарактеристики модели\n\n• Материал: экомех под норку\n• Цвета: белый, бежевый, коричневый\n• Крой: прямой\n• Воротник: стойка\n• Длина по спинке: 80 см\n• Пояс в комплекте\n• Утеплитель: финский Termoffin\n• Температурный режим: до −20°C\n• Размерный ряд: S | M | L\n\nПАЛИТРА ЦВЕТОВ\n\n• Белый \n• Бежевый\n• Коричневый",
       "details": [
-        "Длина 65 см",
+        "Длина 80 см",
         "Температурный порог до −20 °C",
-        "Воротник английский",
-        "Мягкий мех под песца с утеплителем",
+        "Воротник стойка",
+        "Мягкий мех под норку с утеплителем",
         "Актуальная модель 2026–2027"
       ],
       "tags": [
