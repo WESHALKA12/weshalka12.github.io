@@ -695,17 +695,16 @@
       "colors": [
         {
           "files": [
-            "/assets/images/IMG_20261018_155630.jpg",
-            "/assets/images/IMG_20261018_155629.jpg",
-            "/assets/images/IMG_20261018_155628 (1).jpg",
-            "/assets/images/IMG_20261018_155628.jpg",
-            "/assets/images/IMG_20261018_155627.jpg",
-            "/assets/images/IMG_20261018_155630 (1).jpg"
+            "/assets/images/IMG_20261210_185536.jpg",
+            "/assets/images/IMG_20261210_185534.jpg",
+            "/assets/images/IMG_20261210_185533.jpg",
+            "/assets/images/IMG_20261210_185530.jpg",
+            "/assets/images/IMG_20261210_185528.jpg"
           ],
           "id": "black",
           "label": "Черный",
           "available": true,
-          "price": "9.990 ₽",
+          "price": "10.990 ₽",
           "oldPrice": "",
           "length": "",
           "sizes": [
@@ -714,7 +713,7 @@
             "46",
             "48"
           ],
-          "video": "",
+          "video": "/assets/images/VID_20261210_185515.mp4",
           "name": "",
           "title": "",
           "material": "",
