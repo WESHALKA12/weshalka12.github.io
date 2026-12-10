@@ -392,6 +392,32 @@
           "title": "",
           "material": "",
           "details": []
+        },
+        {
+          "files": [
+            "/assets/images/IMG_20261210_184532-2.jpg",
+            "/assets/images/IMG_20261210_184531-2.jpg",
+            "/assets/images/IMG_20261210_184530 (1)-2.jpg",
+            "/assets/images/IMG_20261210_184529-1.jpg",
+            "/assets/images/IMG_20261210_184530-1.jpg",
+            "/assets/images/IMG_20261210_184528-1.jpg",
+            "/assets/images/IMG_20261210_184527.jpg"
+          ],
+          "id": "brown",
+          "label": "коричневый",
+          "available": true,
+          "price": "16990",
+          "oldPrice": "",
+          "length": "120",
+          "sizes": [
+            "42",
+            "44"
+          ],
+          "video": "",
+          "name": "",
+          "title": "",
+          "material": "",
+          "details": []
         }
       ],
       "hidden": false,
