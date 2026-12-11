@@ -4,6 +4,8 @@ const asset = (file = '') => /^(\/|https?:)/.test(file) ? file : `/assets/images
 const isVideo = (file = '') => /\.(mp4|webm|mov)$/i.test(file);
 const colorValue = {
   black: '#222222',
+  purple: '#8045a3',
+  yellow: '#f2cc38',
   burgundy: '#6d2437',
   bordeaux: '#6d2437',
   brown: '#55392c',
@@ -55,14 +57,6 @@ function updateCartBadge() {
   const total = cart.reduce((sum, item) => sum + item.qty, 0);
   badge.textContent = total || '';
   badge.style.display = total ? 'flex' : 'none';
-}
-function cartTotal() {
-  return cart.reduce((sum, item) => {
-    const product = products.find((p) => p.id === item.productId);
-    const color = product?.colors?.find((c) => c.id === item.colorId) || product?.colors?.[0];
-    const price = parseInt((color?.price || product?.price || '').replace(/\D/g, ''), 10) || 0;
-    return sum + price * item.qty;
-  }, 0);
 }
 function formatPrice(num) { return num.toLocaleString('ru-RU') + ' ₽'; }
 
@@ -122,19 +116,23 @@ function openCartDrawer() {
   const overlay = document.createElement('div');
   overlay.className = 'cart-overlay';
   overlay.setAttribute('data-cart-drawer', '');
-  const items = cart.map((item, i) => {
+  const lines = cart.map((item) => {
     const product = products.find((p) => p.id === item.productId);
-    if (!product) return '';
-    const color = product.colors?.find((c) => c.id === item.colorId) || product.colors?.[0];
+    const color = product?.colors.find((c) => c.id === item.colorId);
     const price = parseInt((color?.price || product?.price || '').replace(/\D/g, ''), 10) || 0;
-    const file = color && coverFile(color);
-    return `<div class="cart-item"><div class="cart-item__img">${productMedia(file, product.name)}</div><div class="cart-item__info"><strong>${esc(color?.name || product.name)}</strong><span>${esc(color?.label || '')}, ${esc(item.size)}</span><span class="cart-item__price">${price ? formatPrice(price) : 'Цена не указана'}</span></div><button class="cart-item__remove" type="button" data-remove-cart="${i}" aria-label="Удалить">&times;</button></div>`;
+    return {item, product, color, price};
+  });
+  const items = lines.map(({item, product, color, price}, i) => {
+    const remove = `<button class="cart-item__remove" type="button" data-remove-cart="${i}" aria-label="Удалить">&times;</button>`;
+    if (!color || !isAvailable(color)) {
+      return `<div class="cart-item"><div class="cart-item__info"><strong>${esc(product?.name || 'Товар')}</strong><span>Этот вариант больше не доступен. Удалите его и выберите другой.</span></div>${remove}</div>`;
+    }
+    return `<div class="cart-item"><div class="cart-item__img">${productMedia(coverFile(color), product.name)}</div><div class="cart-item__info"><strong>${esc(color.name || product.name)}</strong><span>${esc(color.label)}, ${esc(item.size)} · ${item.qty} шт.</span><span class="cart-item__price">${price ? formatPrice(price * item.qty) : 'Цена не указана'}</span></div>${remove}</div>`;
   }).join('');
-  const total = cartTotal();
-  const telegramText = cart.map((item, idx) => {
-    const product = products.find((p) => p.id === item.productId);
-    if (!product) return '';
-    const color = product?.colors?.find((c) => c.id === item.colorId) || product?.colors?.[0];
+  const canOrder = lines.length > 0 && lines.every(({color}) => color && isAvailable(color));
+  const total = lines.reduce((sum, {price, item}) => sum + price * item.qty, 0);
+  const telegramText = lines.map(({item, product, color}, idx) => {
+    if (!color) return '';
     const length = color?.length || product?.length;
     const lengthStr = length ? ` | Длина: ${length}${/^\d+$/.test(String(length).trim()) ? ' см' : ''}` : '';
     const price = color?.price || product?.price || '';
@@ -142,7 +140,7 @@ function openCartDrawer() {
     return `${idx + 1}. «${color?.name || product.name}»\nЦвет: ${color?.label || '?'}, Размер: ${item.size}${lengthStr}, ${item.qty} шт.${priceStr}\n${productUrl(product, color)}`;
   }).filter(Boolean).join('\n\n');
   const cartOrderMessage = `Здравствуйте! Хочу оформить заказ:\n\n${telegramText}\n\nИтого: ${formatPrice(total)}`;
-  overlay.innerHTML = `<div class="cart-drawer"><div class="cart-drawer__head"><h3>Корзина</h3><button class="cart-drawer__close" type="button" data-close-cart aria-label="Закрыть">&times;</button></div><div class="cart-drawer__body">${cart.length ? items : '<p class="cart-empty">Корзина пуста</p>'}</div>${cart.length ? `<div class="cart-drawer__footer"><div class="cart-total"><span>Итого:</span><strong>${formatPrice(total)}</strong></div><a class="button button--dark cart-order-btn" href="${esc(telegramDraft(cartOrderMessage))}" target="_blank" rel="noopener noreferrer">Оформить заказ в Telegram <span>↗</span></a>${maxButton('button button--outline cart-order-btn cart-order-btn--max', 'Оформить заказ в MAX')}<p class="cart-note">${esc(C().paymentNote || 'Оплата при получении или через Яндекс Сплит без переплаты')}.</p></div>` : ''}</div>`;
+  overlay.innerHTML = `<div class="cart-drawer"><div class="cart-drawer__head"><h3>Корзина</h3><button class="cart-drawer__close" type="button" data-close-cart aria-label="Закрыть">&times;</button></div><div class="cart-drawer__body">${cart.length ? items : '<p class="cart-empty">Корзина пуста</p>'}</div>${canOrder ? `<div class="cart-drawer__footer"><div class="cart-total"><span>Итого:</span><strong>${formatPrice(total)}</strong></div><a class="button button--dark cart-order-btn" href="${esc(telegramDraft(cartOrderMessage))}" target="_blank" rel="noopener noreferrer">Оформить заказ в Telegram <span>↗</span></a>${maxButton('button button--outline cart-order-btn cart-order-btn--max', 'Оформить заказ в MAX')}<p class="cart-note">${esc(C().paymentNote || 'Оплата при получении или через Яндекс Сплит без переплаты')}.</p></div>` : ''}</div>`;
   document.body.appendChild(overlay);
   requestAnimationFrame(() => overlay.classList.add('is-open'));
   overlay.addEventListener('click', (event) => { if (event.target === overlay || event.target.closest('[data-close-cart]')) { overlay.classList.remove('is-open'); setTimeout(() => overlay.remove(), 300); } });
@@ -259,19 +257,80 @@ function bindHeroShowcase() {
   render(0, true);
   reset();
 }
+// A shade can be shared by different variants, each with its own photos and sizes.
+function catalogColors(colors) {
+  const used = new Set();
+  return colors.filter((color) => (color.files || []).length || color.video).map((color) => {
+    const base = color.id || `custom:${color.label}`;
+    let key = base;
+    if (used.has(key)) {
+      const named = `${base}:${color.label}`;
+      key = named;
+      let n = 2;
+      while (used.has(key)) key = `${named}:${n++}`;
+    }
+    used.add(key);
+    const swatch = /^#[0-9a-f]{6}$/i.test(color.swatch || '')
+      ? color.swatch
+      : colorValue[color.id] || '#bbb';
+    return {...color, id: key, swatch};
+  });
+}
+
 function swatches(product, selected, compact = false) {
-  if (!product.colors || product.colors.length < 2) return `<span class="color-caption">${esc(firstColor(product).label || '')}</span>`;
-  return `<div class="swatches ${compact ? 'swatches--compact' : ''}" role="group" aria-label="Цветовые варианты">${product.colors.map((color, i) => `<button class="swatch ${color.id === selected ? 'is-active' : ''}" type="button" data-color="${esc(color.id)}" data-product-id="${esc(product.id)}" style="--swatch:${colorValue[color.id] || '#bbb'}" aria-label="${esc(color.label)}" aria-pressed="${color.id === selected}"></button>`).join('')}<span class="color-caption">${esc(product.colors.find((c) => c.id === selected)?.label || '')}</span></div>`;
+  const colors = product.colors;
+  const caption = colors.find((color) => color.id === selected)?.label || '';
+  const dots = colors.map((color) => {
+    const style = `style="--swatch:${color.swatch}"`;
+    if (colors.length === 1) return `<span class="swatch" ${style} aria-hidden="true"></span>`;
+    const active = color.id === selected;
+    return `<button class="swatch ${active ? 'is-active' : ''}" type="button" data-color="${esc(color.id)}" ${style} aria-label="${esc(color.label)}" aria-pressed="${active}"></button>`;
+  }).join('');
+  return `<div class="swatches ${compact ? 'swatches--compact' : ''}" role="group" aria-label="Цветовые варианты">${dots}<span class="color-caption">${esc(caption)}</span></div>`;
+}
+
+function updateSwatches(root, color) {
+  root.querySelectorAll('[data-color]').forEach((button) => {
+    const active = button.dataset.color === color.id;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  $('.color-caption', root).textContent = color.label;
+}
+
+function cardPrice(product, color) {
+  const old = color.oldPrice || product.oldPrice;
+  const current = color.price || product.price || 'Цена уточняйте';
+  return `${old ? `<s class="old-price">${esc(old)}</s> ` : ''}${esc(current)}`;
+}
+
+function setCardColor(card, id) {
+  const product = products.find((item) => item.id === card.dataset.id);
+  const color = product?.colors.find((item) => item.id === id);
+  if (!color) return;
+  const visual = $('.catalog-card__visual', card);
+  const mediaElement = $('img, video, .media-placeholder', visual);
+  mediaElement.outerHTML = productMedia(coverFile(color), `${product.name}, ${color.label}`, 'eager');
+  const path = productPath(product, color);
+  visual.href = path;
+  visual.setAttribute('aria-label', `Открыть ${color.name || product.name}, ${color.label}`);
+  $('.card-price a', card).href = path;
+  $('[data-card-stock]', card).hidden = isAvailable(color);
+  $('h2', card).textContent = color.name || product.name;
+  $('.catalog-card__info p', card).textContent = color.title || product.title || '';
+  $('.card-price strong', card).innerHTML = cardPrice(product, color);
+  card.dataset.price = (color.price || product.price || '').replace(/\D/g, '');
+  updateSwatches(card, color);
+  const priceFilter = $('[data-filter="price"]');
+  if (priceFilter && priceFilter.value !== 'all') applyCatalogFilters();
 }
 
 function productCard(product, index = 0) {
   const color = firstColor(product);
   const file = coverFile(color);
   const alt = `${product.name}, ${color.label || ''}`;
-  const currentPrice = color.price || product.price || 'Цена уточняйте';
-  const oldPriceDisplay = (color.oldPrice || product.oldPrice) ? `<s class="old-price">${esc(color.oldPrice || product.oldPrice)}</s> ` : '';
   const out = !(product.colors || []).some(isAvailable);
-  return `<article class="catalog-card${out ? ' is-out' : ''}" data-card data-id="${esc(product.id)}" data-category="${esc(product.category)}" data-silhouette="${esc(product.silhouette)}" data-collection="${esc(product.collection)}" data-tall="${product.tall ? 'yes' : 'no'}" data-group="${esc(productGroups(product).join(' '))}" data-season="${product.winter ? 'winter' : 'demi'}" data-price="${parseInt((color.price || product.price || '').replace(/\D/g,''),10) || ''}"><a class="catalog-card__visual" href="/product.html?id=${encodeURIComponent(product.id)}" aria-label="Открыть ${esc(product.name)}">${product.badge ? `<span class="badge">${esc(product.badge)}</span>` : ''}${productMedia(file, alt, index < 2 ? 'eager' : 'lazy')}</a><div class="catalog-card__info"><div><small>${esc(product.collection)}${product.tall ? ' / 170+' : ''}</small><h2>${esc(product.name)}</h2><p>${esc(product.title)}</p>${swatches(product, color.id, true)}${out ? '<p class="availability availability--out">Нет в наличии</p>' : ''}</div><div class="card-price"><strong>${oldPriceDisplay}${esc(currentPrice)}</strong><a class="underlink" href="/product.html?id=${encodeURIComponent(product.id)}">Открыть <span>↗</span></a></div></div></article>`;
+  return `<article class="catalog-card${out ? ' is-out' : ''}" data-card data-id="${esc(product.id)}" data-category="${esc(product.category)}" data-silhouette="${esc(product.silhouette)}" data-collection="${esc(product.collection)}" data-tall="${product.tall ? 'yes' : 'no'}" data-group="${esc(productGroups(product).join(' '))}" data-season="${product.winter ? 'winter' : 'demi'}" data-price="${parseInt((color.price || product.price || '').replace(/\D/g,''),10) || ''}"><a class="catalog-card__visual" href="/product.html?id=${encodeURIComponent(product.id)}" aria-label="Открыть ${esc(product.name)}">${product.badge ? `<span class="badge">${esc(product.badge)}</span>` : ''}${productMedia(file, alt, index < 2 ? 'eager' : 'lazy')}</a><div class="catalog-card__info"><div><small>${esc(product.collection)}${product.tall ? ' / 170+' : ''}</small><h2>${esc(color.name || product.name)}</h2><p>${esc(color.title || product.title)}</p>${swatches(product, color.id, true)}<p data-card-stock class="availability availability--out" ${isAvailable(color) ? 'hidden' : ''}>Нет в наличии</p></div><div class="card-price"><strong>${cardPrice(product, color)}</strong><a class="underlink" href="/product.html?id=${encodeURIComponent(product.id)}">Открыть <span>↗</span></a></div></div></article>`;
 }
 
 function shell(content, title = '') {
@@ -324,14 +383,22 @@ function bindCommon() {
   const cartToggle = $('[data-cart-toggle]');
   if (cartToggle) cartToggle.addEventListener('click', openCartDrawer);
   const addToCartBtn = $('[data-add-to-cart]');
+  let addFeedbackTimer;
   if (addToCartBtn) addToCartBtn.addEventListener('click', () => {
     const sizeSelect = $('[data-size]');
     const size = sizeSelect?.value;
     if (!size) { sizeSelect?.focus(); sizeSelect?.classList.add('shake'); setTimeout(() => sizeSelect?.classList.remove('shake'), 600); return; }
+    if (!isAvailable(activeProduct.colors.find((color) => color.id === activeColor))) return;
     addToCart(activeProduct.id, activeColor, size);
     addToCartBtn.textContent = '✓ Добавлено';
     addToCartBtn.disabled = true;
-    setTimeout(() => { addToCartBtn.textContent = 'Добавить в корзину'; addToCartBtn.disabled = false; }, 1500);
+    clearTimeout(addFeedbackTimer);
+    addFeedbackTimer = setTimeout(() => {
+      addToCartBtn.textContent = 'Добавить в корзину';
+      const selected = activeProduct.colors.find((color) => color.id === activeColor);
+      addToCartBtn.disabled = !canAddToCart(selected);
+      if (!colorSizes(selected).length) addToCartBtn.textContent = 'Уточните размер';
+    }, 1500);
   });
   loadCart();
   updateCartBadge();
@@ -345,7 +412,11 @@ function editorialLink() {
 }
 function homePage() {
   const heroProduct = products[0];
-  const heroColor = heroProduct.colors[0];
+  if (!heroProduct) {
+    shell('<section class="page-hero"><h1>Каталог обновляется</h1><a class="button button--dark" href="/contacts.html">Связаться с шоурумом</a></section>');
+    return;
+  }
+  const heroColor = firstColor(heroProduct);
   const selected = (site.home?.featured || []).map((id) => products.find((p) => p.id === id)).filter(Boolean);
   const tallProducts = products.filter((p) => p.tall === true);
   const regularProducts = products.filter((p) => !p.tall && !productGroups(p).includes('fur'));
@@ -354,7 +425,7 @@ function homePage() {
   const standSection = standProducts.length ? `<section class="stand-feature"><div class="stand-feature__copy reveal"><p class="eyebrow">${esc(H('standEyebrow'))}</p><h2>${esc(H('standTitle'))}<br><em>${esc(H('standTitleAccent'))}</em></h2><p>${esc(H('standText'))}</p><a class="button button--dark" href="/catalog.html?group=stand">Смотреть коллекцию <span>↗</span></a></div><div class="stand-feature__media reveal">${media(H('standVideo', 'catalog/demi-season/stand-collar/oversize-icon/black/oversize-icon-black-video.mp4'), 'Видео серии пальто со стойкой')}</div></section><section class="section catalog-preview stand-models"><div class="section-head"><div><p class="eyebrow">Пальто со стойкой / ${String(standProducts.length).padStart(2, '0')}</p><h2>Модели<br><em>серии</em></h2></div><a class="underlink" href="/catalog.html?group=stand">Вся серия <span>↗</span></a></div><div class="catalog-grid catalog-grid--three">${standProducts.map((p, i) => productCard(p, i)).join('')}</div></section>` : '';
   const furSection = furProducts.length ? `<section class="stand-feature section--dark"><div class="stand-feature__copy reveal"><p class="eyebrow">${esc(H('furEyebrow'))}</p><h2>${esc(H('furTitle'))}<br><em>${esc(H('furTitleAccent'))}</em></h2><p>${esc(H('furText'))}</p><a class="button button--light" href="/catalog.html?group=fur">Смотреть шубы <span>↗</span></a></div><div class="stand-feature__media reveal">${media(H('furImage', 'catalog/winter/fur-coats/fur-ostrich/black/fur-ostrich-black-01.jpg'), 'Экошубы — зимняя коллекция')}</div></section><section class="section catalog-preview"><div class="section-head"><div><p class="eyebrow">Экошубы / ${String(furProducts.length).padStart(2, '0')}</p><h2>Зимние<br><em>шубы</em></h2></div><a class="underlink" href="/catalog.html?group=fur">Все шубы <span>↗</span></a></div><div class="catalog-grid catalog-grid--three">${furProducts.slice(0,3).map((p, i) => productCard(p, i)).join('')}</div></section>` : '';
   const groupsSection = `<section class="section groups-section"><div class="section-head"><div><p class="eyebrow">Категории</p><h2>Каталог<br><em>по разделам</em></h2></div><a class="underlink" href="/catalog.html">Весь каталог <span>↗</span></a></div>${groupLinks()}</section>`;
-  shell(`<section class="hero"><div class="hero-copy"><div class="micro-row"><span>THE | WESHALKA</span><span>КОЛЛЕКЦИЯ</span></div><div class="hero-heading"><p class="eyebrow">${esc(H('heroEyebrow'))}</p><h1>${esc(H('heroTitle'))}<br><em>${esc(H('heroTitleAccent'))}</em></h1><p class="hero-lede">${esc(H('heroText'))}</p></div><div class="hero-actions"><a class="button button--dark" href="/catalog.html">Смотреть каталог <span>↗</span></a><a class="underlink" href="#editorial">О бренде <span>↓</span></a></div></div><div class="hero-visual" data-hero-showcase><div class="hero-visual__frame" data-hero-frame><div data-hero-media>${media(heroColor.files[0], `${heroColor.name}, ${heroColor.label}`, 'eager', 'hero-showcase__media')}</div></div><div class="hero-visual__top"><span data-hero-title>${esc(heroColor.name || heroProduct.name)}</span><span data-hero-collection>${esc(heroProduct.collection || 'Высокий рост 170+')}</span></div><div class="hero-visual__bottom"><span data-hero-label>${esc(heroColor.label)}</span><span><span data-hero-counter></span> <b>↓</b></span></div><div class="hero-showcase__controls" data-hero-dots aria-label="Показатели слайдшоу"></div></div></section><section class="manifesto section" id="editorial"><div class="section-mark">/ 01</div><div class="manifesto-copy reveal"><p class="eyebrow">О бренде</p><h2>Точная<br><em>форма.</em><br>Спокойный<br>характер.</h2><p>${esc(H('aboutText'))}</p><a class="underlink" href="/collection.html">Смотреть коллекции <span>↗</span></a></div></section><section class="tall-feature section--brown"><div class="tall-feature__media reveal">${media(H('tallVideo', '15271605198805.MP4'),'Видео серии для высокого роста 170+','lazy')}</div><div class="tall-feature__copy reveal"><p class="eyebrow">${esc(H('tallEyebrow'))}</p><h2>${esc(H('tallTitle'))}<br><em>${esc(H('tallTitleAccent'))}</em></h2><p>${esc(H('tallText'))}</p><a class="button button--light" href="/catalog.html?group=tall">Открыть коллекцию 170+ <span>↗</span></a></div></section><section class="section catalog-preview"><div class="section-head"><div><p class="eyebrow">Высокий рост 170+ / ${String(tallProducts.length).padStart(2,'0')}</p><h2>Модели<br><em>серии 170+</em></h2></div><a class="underlink" href="/catalog.html?group=tall">Вся серия <span>↗</span></a></div><div class="catalog-grid catalog-grid--three">${tallProducts.map((p, i) => productCard(p, i)).join('')}</div></section><section class="universal-feature section"><div class="universal-feature__copy reveal"><p class="eyebrow">Универсальная длина</p><h2>${esc(H('universalTitle'))}<br><em>${esc(H('universalTitleAccent'))}</em></h2><p>${esc(H('universalText'))}</p><a class="button button--dark" href="/catalog.html">Смотреть все модели <span>↗</span></a></div><div class="catalog-grid catalog-grid--three">${regularProducts.slice(0, 3).map((p, i) => productCard(p, i)).join('')}</div></section>${standSection}${furSection}${groupsSection}<section class="section catalog-preview"><div class="section-head"><div><p class="eyebrow">Избранные модели</p><h2>Силуэты<br><em>коллекции</em></h2></div><a class="underlink" href="/catalog.html">Весь каталог <span>↗</span></a></div><div class="catalog-grid">${selected.map((p, i) => productCard(p, i)).join('')}</div></section><section class="split-editorial"><div class="split-editorial__visual">${editorialLink()}</div><div class="split-editorial__copy"><p class="eyebrow">Классика / 03</p><h2>${esc(H('editorialTitle'))}<br><em>${esc(H('editorialTitleAccent'))}</em></h2><p>${esc(H('editorialText'))}</p><a class="underlink underlink--light" href="/collection.html">Изучить коллекции <span>↗</span></a></div></section>${(site.reviews?.items || []).length ? '' : '<!--'}<section class="reviews-preview section"><div class="section-mark">/ 04</div><div class="reviews-preview__copy"><p class="eyebrow">Отзывы</p><h2>Реальные<br><em>отзывы клиентов</em></h2><p>Покупатели делятся впечатлениями о моделях THE | WESHALKA.</p><a class="underlink" href="/reviews.html">Читать отзывы <span>↗</span></a></div></section>${(site.reviews?.items || []).length ? '' : '-->'}<section class="contact-band"><div class="contact-band__meta"><span>THE | WESHALKA / 05</span><span>CONTACT</span></div><h2>${esc(H('contactTitle'))}<br><em>${esc(H('contactTitleAccent'))}</em></h2><p>${esc(H('contactText'))}</p><div class="contact-band__buttons"><a class="contact-cta" href="${esc(C().telegramOrder || 'https://t.me/sharp_fin')}" target="_blank" rel="noopener noreferrer"><span>Telegram</span><b>↗</b></a>${maxButton('contact-cta contact-cta--max', 'MAX')}<a class="contact-cta contact-cta--wa" href="${waLink()}" target="_blank" rel="noopener noreferrer"><span>WhatsApp *</span><b>↗</b></a></div><p class="meta-disclaimer meta-disclaimer--light">* WhatsApp — продукт Meta Platforms Inc., признанной экстремистской организацией в РФ.</p></section>`, 'Верхняя одежда');
+  shell(`<section class="hero"><div class="hero-copy"><div class="micro-row"><span>THE | WESHALKA</span><span>КОЛЛЕКЦИЯ</span></div><div class="hero-heading"><p class="eyebrow">${esc(H('heroEyebrow'))}</p><h1>${esc(H('heroTitle'))}<br><em>${esc(H('heroTitleAccent'))}</em></h1><p class="hero-lede">${esc(H('heroText'))}</p></div><div class="hero-actions"><a class="button button--dark" href="/catalog.html">Смотреть каталог <span>↗</span></a><a class="underlink" href="#editorial">О бренде <span>↓</span></a></div></div><div class="hero-visual" data-hero-showcase><div class="hero-visual__frame" data-hero-frame><div data-hero-media>${media(coverFile(heroColor), `${heroColor.name || heroProduct.name}, ${heroColor.label}`, 'eager', 'hero-showcase__media')}</div></div><div class="hero-visual__top"><span data-hero-title>${esc(heroColor.name || heroProduct.name)}</span><span data-hero-collection>${esc(heroProduct.collection || 'Высокий рост 170+')}</span></div><div class="hero-visual__bottom"><span data-hero-label>${esc(heroColor.label)}</span><span><span data-hero-counter></span> <b>↓</b></span></div><div class="hero-showcase__controls" data-hero-dots aria-label="Показатели слайдшоу"></div></div></section><section class="manifesto section" id="editorial"><div class="section-mark">/ 01</div><div class="manifesto-copy reveal"><p class="eyebrow">О бренде</p><h2>Точная<br><em>форма.</em><br>Спокойный<br>характер.</h2><p>${esc(H('aboutText'))}</p><a class="underlink" href="/collection.html">Смотреть коллекции <span>↗</span></a></div></section><section class="tall-feature section--brown"><div class="tall-feature__media reveal">${media(H('tallVideo', '15271605198805.MP4'),'Видео серии для высокого роста 170+','lazy')}</div><div class="tall-feature__copy reveal"><p class="eyebrow">${esc(H('tallEyebrow'))}</p><h2>${esc(H('tallTitle'))}<br><em>${esc(H('tallTitleAccent'))}</em></h2><p>${esc(H('tallText'))}</p><a class="button button--light" href="/catalog.html?group=tall">Открыть коллекцию 170+ <span>↗</span></a></div></section><section class="section catalog-preview"><div class="section-head"><div><p class="eyebrow">Высокий рост 170+ / ${String(tallProducts.length).padStart(2,'0')}</p><h2>Модели<br><em>серии 170+</em></h2></div><a class="underlink" href="/catalog.html?group=tall">Вся серия <span>↗</span></a></div><div class="catalog-grid catalog-grid--three">${tallProducts.map((p, i) => productCard(p, i)).join('')}</div></section><section class="universal-feature section"><div class="universal-feature__copy reveal"><p class="eyebrow">Универсальная длина</p><h2>${esc(H('universalTitle'))}<br><em>${esc(H('universalTitleAccent'))}</em></h2><p>${esc(H('universalText'))}</p><a class="button button--dark" href="/catalog.html">Смотреть все модели <span>↗</span></a></div><div class="catalog-grid catalog-grid--three">${regularProducts.slice(0, 3).map((p, i) => productCard(p, i)).join('')}</div></section>${standSection}${furSection}${groupsSection}<section class="section catalog-preview"><div class="section-head"><div><p class="eyebrow">Избранные модели</p><h2>Силуэты<br><em>коллекции</em></h2></div><a class="underlink" href="/catalog.html">Весь каталог <span>↗</span></a></div><div class="catalog-grid">${selected.map((p, i) => productCard(p, i)).join('')}</div></section><section class="split-editorial"><div class="split-editorial__visual">${editorialLink()}</div><div class="split-editorial__copy"><p class="eyebrow">Классика / 03</p><h2>${esc(H('editorialTitle'))}<br><em>${esc(H('editorialTitleAccent'))}</em></h2><p>${esc(H('editorialText'))}</p><a class="underlink underlink--light" href="/collection.html">Изучить коллекции <span>↗</span></a></div></section>${(site.reviews?.items || []).length ? '' : '<!--'}<section class="reviews-preview section"><div class="section-mark">/ 04</div><div class="reviews-preview__copy"><p class="eyebrow">Отзывы</p><h2>Реальные<br><em>отзывы клиентов</em></h2><p>Покупатели делятся впечатлениями о моделях THE | WESHALKA.</p><a class="underlink" href="/reviews.html">Читать отзывы <span>↗</span></a></div></section>${(site.reviews?.items || []).length ? '' : '-->'}<section class="contact-band"><div class="contact-band__meta"><span>THE | WESHALKA / 05</span><span>CONTACT</span></div><h2>${esc(H('contactTitle'))}<br><em>${esc(H('contactTitleAccent'))}</em></h2><p>${esc(H('contactText'))}</p><div class="contact-band__buttons"><a class="contact-cta" href="${esc(C().telegramOrder || 'https://t.me/sharp_fin')}" target="_blank" rel="noopener noreferrer"><span>Telegram</span><b>↗</b></a>${maxButton('contact-cta contact-cta--max', 'MAX')}<a class="contact-cta contact-cta--wa" href="${waLink()}" target="_blank" rel="noopener noreferrer"><span>WhatsApp *</span><b>↗</b></a></div><p class="meta-disclaimer meta-disclaimer--light">* WhatsApp — продукт Meta Platforms Inc., признанной экстремистской организацией в РФ.</p></section>`, 'Верхняя одежда');
 }
 
 function catalogPage(collectionOnly = false) {
@@ -362,8 +433,26 @@ function catalogPage(collectionOnly = false) {
   const intro = collectionOnly ? 'Классика, приталенные модели, пальто-халаты, пальто со стойкой, пальто-пиджаки, высокий рост 170+ и зимние пальто.' : 'Демисезонные и зимние пальто THE | WESHALKA. Выберите раздел и изучите модели.';
   shell(`<section class="page-hero"><p class="eyebrow">THE | WESHALKA / ${collectionOnly ? '01' : '02'}</p><h1>${heading}<br><em>${collectionOnly ? 'по форме' : 'верхней одежды'}</em></h1><p>${intro}</p></section>${collectionOnly ? `<section class="section groups-section">${groupLinks()}</section>` : ''}<section class="catalog-page section"><div class="filter-bar" aria-label="Фильтры каталога"><label>Раздел<select data-filter="group"><option value="all">Все разделы</option>${GROUPS.map((group) => `<option value="${group.id}">${esc(group.label)}</option>`).join('')}</select></label><label>Сезон<select data-filter="season"><option value="all">Все сезоны</option><option value="demi">Демисезон</option><option value="winter">Зима</option></select></label><label>Категория<select data-filter="category"><option value="all">Все категории</option><option value="Пальто">Пальто</option><option value="Пальто-халат">Пальто-халаты</option><option value="Пальто-пиджак">Пальто-пиджаки</option><option value="Экошуба">Экошубы</option></select></label><label>Силуэт<select data-filter="silhouette"><option value="all">Все силуэты</option><option value="Классический силуэт">Классика</option><option value="Приталенный силуэт">Приталенный силуэт</option><option value="Прямой крой">Прямой крой</option><option value="Relaxed fit / oversize">Relaxed fit</option></select></label><label>Коллекция<select data-filter="collection"><option value="all">Все коллекции</option><option value="Высокий рост 170+">Высокий рост 170+</option><option value="Классика">Классика</option><option value="Приталенный силуэт">Приталенный силуэт</option><option value="Пальто-халаты">Пальто-халаты</option><option value="Пальто со стойкой">Пальто со стойкой</option><option value="Пальто-пиджаки">Пальто-пиджаки</option><option value="Зимние пальто">Зимние пальто</option><option value="Экошубы">Экошубы</option></select></label><label>Рост<select data-filter="tall"><option value="all">Все модели</option><option value="yes">170+</option></select></label><label>Цена<select data-filter="price"><option value="all">Любая цена</option><option value="10000">до 10 000 ₽</option><option value="14000">до 14 000 ₽</option><option value="16000">до 16 000 ₽</option></select></label></div><p class="catalog-count" data-catalog-count></p><div class="catalog-grid" data-catalog-grid>${products.map((p, i) => productCard(p, i)).join('')}</div></section>`, heading);
   const params = new URLSearchParams(location.search); if (params.get('filter') === 'tall') $('[data-filter="tall"]').value = 'yes'; if (GROUPS.some((group) => group.id === params.get('group'))) $('[data-filter="group"]').value = params.get('group'); if (params.get('type') === 'coats') { document.querySelectorAll('[data-card]').forEach((card) => { if (card.dataset.group.includes('fur')) card.dataset.typeHidden = 'yes'; }); } if (params.get('type') === 'trench') { document.querySelectorAll('[data-card]').forEach((card) => { if (!card.dataset.group.includes('trench')) card.dataset.typeHidden = 'yes'; }); } if (params.get('type') === 'fur') { $('[data-filter="group"]').value = 'fur'; }
-  const applyFilters = () => { const values = Object.fromEntries([...document.querySelectorAll('[data-filter]')].map((select) => [select.dataset.filter, select.value])); let visible = 0; document.querySelectorAll('[data-card]').forEach((card) => { if (card.dataset.typeHidden === 'yes') { card.hidden = true; return; } const matches = Object.entries(values).every(([key, value]) => value === 'all' || (key === 'price' ? Number(card.dataset.price) > 0 && Number(card.dataset.price) <= Number(value) : key === 'group' ? card.dataset.group.split(' ').includes(value) : card.dataset[key] === value)); card.hidden = !matches; if (matches) visible += 1; }); $('[data-catalog-count]').textContent = `${visible} ${modelWord(visible)}`; };
-  document.querySelectorAll('[data-filter]').forEach((select) => select.addEventListener('change', applyFilters)); applyFilters();
+  document.querySelectorAll('[data-filter]').forEach((select) => select.addEventListener('change', applyCatalogFilters));
+  applyCatalogFilters();
+}
+
+function applyCatalogFilters() {
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  let visible = 0;
+  document.querySelectorAll('[data-card]').forEach((card) => {
+    const matches = card.dataset.typeHidden !== 'yes' && filters.every((select) => {
+      const key = select.dataset.filter;
+      const value = select.value;
+      if (value === 'all') return true;
+      if (key === 'price') return Number(card.dataset.price) > 0 && Number(card.dataset.price) <= Number(value);
+      if (key === 'group') return card.dataset.group.split(' ').includes(value);
+      return card.dataset[key] === value;
+    });
+    card.hidden = !matches;
+    if (matches) visible += 1;
+  });
+  $('[data-catalog-count]').textContent = `${visible} ${modelWord(visible)}`;
 }
 
 function setMeta(description, ogTitle, ogImage, canonicalPath) {
@@ -384,11 +473,15 @@ function setMeta(description, ogTitle, ogImage, canonicalPath) {
 let activeProduct; let activeColor;
 function productPage() {
   const id = new URLSearchParams(location.search).get('id') || 'aura';
-  activeProduct = products.find((product) => product.id === id) || products[0];
+  activeProduct = products.find((product) => product.id === id);
+  if (!activeProduct) {
+    shell('<section class="page-hero"><h1>Модель недоступна</h1><a class="button button--dark" href="/catalog.html">Открыть каталог</a></section>', 'Модель недоступна');
+    return;
+  }
   activeColor = new URLSearchParams(location.search).get('color') || firstColor(activeProduct).id;
   const color = activeProduct.colors.find((item) => item.id === activeColor) || firstColor(activeProduct);
   activeColor = color.id;
-  const detail = `<section class="product-detail section" data-product-detail><div class="product-gallery"><div class="product-gallery__thumbs" data-gallery-thumbs>${galleryThumbs(activeProduct, color)}</div><div class="product-gallery__main" data-gallery-main>${productMedia(coverFile(color), productLabel(activeProduct), 'eager')}</div></div><div class="product-info"><a class="backlink" href="/catalog.html">← Вернуться в каталог</a><p class="eyebrow">${esc(activeProduct.collection)}${activeProduct.tall ? ' / 170+' : ''}</p><h1 data-product-name>${esc(color.name || activeProduct.name)}</h1><p class="product-subtitle" data-product-subtitle>${esc(color.title || activeProduct.title)}</p>${activeProduct.subtitle ? `<p class="product-alternative">${esc(activeProduct.subtitle)}</p>` : ''}${activeProduct.badge ? `<span class="badge badge--dark">${esc(activeProduct.badge)}</span>` : ''}<div class="product-price" data-product-price>${(color.oldPrice || activeProduct.oldPrice) ? `<s class="old-price old-price--dark">${esc(color.oldPrice || activeProduct.oldPrice)}</s> ` : ''}${esc(color.price || activeProduct.price || 'Цена уточняйте')}</div><div class="product-color"><div class="product-color__label"><span>Цвет</span><span data-color-label>${esc(color.label)}</span></div>${swatches(activeProduct, activeColor)}</div><div class="size-row"><label for="size">Размер</label><select id="size" data-size>${sizeOptions(color)}</select></div><p class="availability ${isAvailable(color) ? '' : 'availability--out'}" data-availability>${isAvailable(color) ? 'В наличии' : 'Нет в наличии'}</p><div class="product-actions"><button class="button button--dark" type="button" data-add-to-cart ${isAvailable(color) ? '' : 'disabled'}>Добавить в корзину</button><a class="button button--outline" data-order-link href="${esc(telegramLink(activeProduct, color))}" target="_blank" rel="noopener noreferrer">Уточнить наличие в Telegram <span>↗</span></a>${maxButton('button button--outline', 'Уточнить в MAX')}</div><p class="product-note">🚚 ${esc(C().deliveryNote || 'Бесплатная доставка с примеркой по СПб')} &bull; 💳 Яндекс Сплит без переплаты</p><dl class="product-meta"><div><dt>Длина</dt><dd data-meta="length">${esc(color.length || activeProduct.length || 'Не указано')}</dd></div><div><dt>Состав</dt><dd data-meta="material">${esc(color.material || activeProduct.material || 'Не указан')}</dd></div><div><dt>Размеры</dt><dd data-meta="sizes">${esc(sizeText(color))}</dd></div><div><dt>Сезон</dt><dd>${esc(activeProduct.season || 'Демисезонная модель')}</dd></div></dl><div class="product-description">${String(activeProduct.description || '').split(/\n+/).filter(Boolean).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}<ul data-details>${(color.details || activeProduct.details || activeProduct.tags || []).map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div></div></section><section class="product-story section section--brown"><div><p class="eyebrow" data-story-name>${esc(color.name || activeProduct.name)}</p><h2>Форма,<br><em>которую видно.</em></h2></div><p>${esc(String(activeProduct.description || '').split(/\n+/)[0])}${activeProduct.tall ? ' Модели серии созданы с учётом длины для роста 170+.' : ''}</p></section>`;
+  const detail = `<section class="product-detail section" data-product-detail><div class="product-gallery"><div class="product-gallery__thumbs" data-gallery-thumbs>${galleryThumbs(activeProduct, color)}</div><div class="product-gallery__main" data-gallery-main>${productMedia(coverFile(color), productLabel(activeProduct), 'eager')}</div></div><div class="product-info"><a class="backlink" href="/catalog.html">← Вернуться в каталог</a><p class="eyebrow">${esc(activeProduct.collection)}${activeProduct.tall ? ' / 170+' : ''}</p><h1 data-product-name>${esc(color.name || activeProduct.name)}</h1><p class="product-subtitle" data-product-subtitle>${esc(color.title || activeProduct.title)}</p>${activeProduct.subtitle ? `<p class="product-alternative">${esc(activeProduct.subtitle)}</p>` : ''}${activeProduct.badge ? `<span class="badge badge--dark">${esc(activeProduct.badge)}</span>` : ''}<div class="product-price" data-product-price>${(color.oldPrice || activeProduct.oldPrice) ? `<s class="old-price old-price--dark">${esc(color.oldPrice || activeProduct.oldPrice)}</s> ` : ''}${esc(color.price || activeProduct.price || 'Цена уточняйте')}</div><div class="product-color"><div class="product-color__label"><span>Цвет</span><span data-color-label>${esc(color.label)}</span></div>${swatches(activeProduct, activeColor)}</div><div class="size-row"><label for="size">Размер</label><select id="size" data-size>${sizeOptions(color)}</select></div><p class="availability ${isAvailable(color) ? '' : 'availability--out'}" data-availability>${isAvailable(color) ? 'В наличии' : 'Нет в наличии'}</p><div class="product-actions"><button class="button button--dark" type="button" data-add-to-cart ${canAddToCart(color) ? '' : 'disabled'}>${colorSizes(color).length ? 'Добавить в корзину' : 'Уточните размер'}</button><a class="button button--outline" data-order-link href="${esc(telegramLink(activeProduct, color))}" target="_blank" rel="noopener noreferrer">Уточнить наличие в Telegram <span>↗</span></a>${maxButton('button button--outline', 'Уточнить в MAX')}</div><p class="product-note">🚚 ${esc(C().deliveryNote || 'Бесплатная доставка с примеркой по СПб')} &bull; 💳 Яндекс Сплит без переплаты</p><dl class="product-meta"><div><dt>Длина</dt><dd data-meta="length">${esc(color.length || activeProduct.length || 'Не указано')}</dd></div><div><dt>Состав</dt><dd data-meta="material">${esc(color.material || activeProduct.material || 'Не указан')}</dd></div><div><dt>Размеры</dt><dd data-meta="sizes">${esc(sizeText(color))}</dd></div><div><dt>Сезон</dt><dd>${esc(activeProduct.season || 'Демисезонная модель')}</dd></div></dl><div class="product-description">${String(activeProduct.description || '').split(/\n+/).filter(Boolean).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}<ul data-details>${(color.details || activeProduct.details || activeProduct.tags || []).map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div></div></section><section class="product-story section section--brown"><div><p class="eyebrow" data-story-name>${esc(color.name || activeProduct.name)}</p><h2>Форма,<br><em>которую видно.</em></h2></div><p>${esc(String(activeProduct.description || '').split(/\n+/)[0])}${activeProduct.tall ? ' Модели серии созданы с учётом длины для роста 170+.' : ''}</p></section>`;
   const seoCategory = activeProduct.category === 'Экошуба' ? 'экошубу' : 'пальто';
   const seoTitle = `${activeProduct.name} — купить ${seoCategory} в СПб`;
   const seoDesc = `${activeProduct.name} ${activeProduct.title}. ${activeProduct.category}, ${activeProduct.collection}. ${color.price || activeProduct.price || ''}. Купить в шоуруме THE | WESHALKA в Санкт-Петербурге или с доставкой.`;
@@ -398,6 +491,7 @@ function productPage() {
 }
 function splitSizes(list) { return (list || []).flatMap((size) => String(size).split(/[,;|]+/)).map((size) => size.trim()).filter(Boolean); }
 function colorSizes(color) { const own = splitSizes(color.sizes); return own.length ? own : splitSizes(activeProduct.sizes); }
+function canAddToCart(color) { return isAvailable(color) && colorSizes(color).length > 0; }
 function sizeText(color) { return colorSizes(color).join(' | ') || 'Уточняйте в Telegram'; }
 function sizeOptions(color) { const sizes = colorSizes(color); return sizes.length ? `<option value="">Выберите размер</option>${sizes.map((size) => `<option value="${esc(size)}">${esc(size)}</option>`).join('')}` : '<option value="">Размеры уточняйте в Telegram</option>'; }
 function galleryThumbs(product, color) {
@@ -429,8 +523,6 @@ function setProductColor(id) {
   $('[data-gallery-thumbs]').innerHTML = galleryThumbs(activeProduct, color);
   bindProductGallery();
   $('[data-color-label]').textContent = color.label;
-  const caption = $('.color-caption');
-  if (caption) caption.textContent = color.label;
   $('[data-product-name]').textContent = color.name || activeProduct.name;
   $('[data-product-subtitle]').textContent = color.title || activeProduct.title;
   $('[data-story-name]').textContent = color.name || activeProduct.name;
@@ -447,8 +539,9 @@ function setProductColor(id) {
   const availability = $('[data-availability]');
   availability.textContent = isAvailable(color) ? 'В наличии' : 'Нет в наличии';
   availability.classList.toggle('availability--out', !isAvailable(color));
-  $('[data-add-to-cart]').disabled = !isAvailable(color);
-  updateSwatches(document, id);
+  $('[data-add-to-cart]').textContent = colorSizes(color).length ? 'Добавить в корзину' : 'Уточните размер';
+  $('[data-add-to-cart]').disabled = !canAddToCart(color);
+  updateSwatches($('[data-product-detail]'), color);
   try {
     history.replaceState(null, '', productPath(activeProduct, color));
   } catch {}
@@ -650,7 +743,7 @@ async function init() {
         ...product,
         groups: product.groups || [],
         tall: (product.groups || []).includes('tall'),
-        colors: (product.colors || []).filter((color) => (color.files || []).length > 0 || color.video)
+        colors: catalogColors(product.colors)
       }))
       .filter((product) => product.colors.length > 0);
     collectPosters();

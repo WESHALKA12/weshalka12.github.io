@@ -45,7 +45,7 @@ collections:
                 collapsed: true
                 min: 1
                 summary: "{{fields.label}}"
-                hint: "Раскройте цвет для загрузки фотографий. Первое фото в списке будет обложкой."
+                hint: "Раскройте цвет для загрузки фотографий. Цвет появится на сайте только после добавления фото или видео. Первое фото в списке будет обложкой."
                 fields:
                   - name: files
                     label: Фотографии модели
@@ -56,8 +56,9 @@ collections:
                     accept: "image/jpeg,image/png,image/webp,image/heic,image/heif"
                     hint: "Выберите фото с телефона или компьютера. Они автоматически оптимизируются для быстрой загрузки на сайт. Первое фото — главное."
                   - name: id
-                    label: Цвет кружка (палитра на сайте)
+                    label: Стандартный оттенок кружка
                     widget: select
+                    required: false
                     options:
                       - { label: "Чёрный", value: "black" }
                       - { label: "Уголь / Тёмно-серый", value: "ugol" }
@@ -76,11 +77,20 @@ collections:
                       - { label: "Белый", value: "white" }
                       - { label: "Жемчужно-белый", value: "pearlwhite" }
                       - { label: "Пудровый мокко", value: "powdermocha" }
+                      - { label: "Фиолетовый", value: "purple" }
+                      - { label: "Жёлтый", value: "yellow" }
                       - { label: "chokolate (старый код)", value: "chokolate" }
                       - { label: "bordeaux (старый код)", value: "bordeaux" }
                       - { label: "coal (старый код)", value: "coal" }
                       - { label: "beage (старый код)", value: "beage" }
-                    hint: "Выберите цвет переключателя (кружка) на карточке товара."
+                    hint: "Выберите готовый оттенок или оставьте поле пустым и задайте свой ниже. У существующего цвета код можно оставить прежним."
+                  - name: swatch
+                    label: Свой оттенок кружка
+                    widget: color
+                    required: false
+                    allowInput: true
+                    enableAlpha: false
+                    hint: "Нажмите на палитру и выберите любой оттенок или введите код вида #7b4b94. Он заменит стандартный оттенок кружка. Чтобы вернуть стандартный, очистите это поле."
                   - { name: label, label: "Название цвета", widget: string, hint: "Например: «Шоколадный песец», «Серый», «Молочный»" }
                   - { name: available, label: "В наличии", widget: boolean, default: true, hint: "Включено — можно заказать. Выключено — на сайте отображается «Нет в наличии»." }
                   - { name: price, label: "Цена этого цвета", widget: string, required: false, hint: "Например: 14 990 ₽. Если оставить пустым — берётся общая цена модели." }
