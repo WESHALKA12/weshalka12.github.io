@@ -4,6 +4,122 @@
       "colors": [
         {
           "files": [
+            "/assets/images/IMG_20261211_144845.jpg",
+            "/assets/images/IMG_20261211_144844.jpg",
+            "/assets/images/IMG_20261211_144843 (1).jpg",
+            "/assets/images/IMG_20261211_144842.jpg",
+            "/assets/images/IMG_20261211_144843.jpg",
+            "/assets/images/IMG_20261211_144841 (1).jpg",
+            "/assets/images/IMG_20261211_144841.jpg"
+          ],
+          "id": "",
+          "swatch": "",
+          "label": "Черный",
+          "available": true,
+          "price": "",
+          "oldPrice": "",
+          "length": "",
+          "sizes": [
+            "42",
+            "44",
+            "46",
+            "48"
+          ],
+          "video": "/assets/images/VID_20261211_144833.mp4",
+          "name": "POWER SHOULDERS TWEED COAT — BLACK & WHITE",
+          "title": "Утеплённое твидовое пальто в ёлочку с выразительными акцентными плечами.",
+          "material": "",
+          "details": []
+        },
+        {
+          "files": [
+            "/assets/images/IMG_20261211_144846.jpg",
+            "/assets/images/IMG_20261211_144851.jpg",
+            "/assets/images/IMG_20261211_144850.jpg",
+            "/assets/images/IMG_20261211_144848 (1).jpg",
+            "/assets/images/IMG_20261211_144849.jpg",
+            "/assets/images/IMG_20261211_144848.jpg",
+            "/assets/images/IMG_20261211_144847.jpg"
+          ],
+          "id": "",
+          "swatch": "",
+          "label": "Коричневый",
+          "available": true,
+          "price": "",
+          "oldPrice": "",
+          "length": "",
+          "sizes": [
+            "48"
+          ],
+          "video": "/assets/images/VID_20261211_144837.mp4",
+          "name": "POWER SHOULDERS WOOL COAT — CHOCOLATE STRIPE",
+          "title": "Утеплённое шерстяное пальто в полоску с трендовыми акцентными плечами.",
+          "material": "",
+          "details": []
+        }
+      ],
+      "hidden": false,
+      "id": "zimnee-palto-power-shoulders-wool-coat",
+      "name": "POWER SHOULDERS WOOL COAT — УТЕПЛЁННОЕ ЗИМНЕЕ ПАЛЬТО С АКЦЕНТНЫМИ ПЛЕЧАМИ",
+      "title": "Стильное длинное шерстяное пальто с утеплителем — выбор для тех, кто ищет модное зимнее пальто женское, сочетание тепла, актуального дизайна и выразительного силуэта.",
+      "subtitle": "",
+      "badge": "НОВИНКА",
+      "groups": [
+        "winter",
+        "classic"
+      ],
+      "category": "Пальто",
+      "collection": "Зимнее пальто до -15 С",
+      "silhouette": "Прямой силуэт",
+      "winter": true,
+      "season": "Зимнее, до -15 С",
+      "price": "18.990 ₽",
+      "oldPrice": "",
+      "material": "70% шерсти и 30% полиамид",
+      "length": "130 см",
+      "sizes": [],
+      "description": "Трендовый силуэт, выразительная линия плеч и тепло до −15°C\n\nСтильное женское зимнее пальто с акцентными плечами — эффектная модель для создания актуальных образов. Главная особенность дизайна — трендовые структурированные плечи POWER SHOULDERS, которые формируют выразительный силуэт и придают образу особый характер.\n\nУдлинённая длина 130 см визуально вытягивает силуэт, а пояс на кнопках позволяет подчеркнуть талию. Пальто выполнено из качественной шерстяной ткани с составом 70% шерсти и 30% полиамида. В качестве утепления используется современный утеплитель Termoffin, обеспечивающий комфорт в холодную погоду до −15°C.\n\nДоступно в двух цветах:\n\n* Чёрный в белую ёлочку — фактурная твидовая ткань, благородное сочетание оттенков и выразительная классика.\n* Коричневый в полоску — элегантный шоколадный оттенок с актуальным полосатым рисунком.\n\nХарактеристики:\n\n* Тип: утеплённое женское зимнее пальто.\n* Силуэт: с акцентными плечами POWER SHOULDERS.\n* Состав: 70% шерсть, 30% полиамид.\n* Утеплитель: Termoffin.\n* Длина по спинке: 130 см.\n* Пояс: на кнопках.\n* Температурный режим: до −15°C.\n* Цвета: чёрный в белую ёлочку, коричневый в полоску.",
+      "details": [
+        "Широкие акцентные плечи",
+        "Модель на кнопках с поясом",
+        "Английский широкий воротник",
+        "Утеплитель Termoffin до -15 С",
+        "Длина Макси 130 см",
+        "Шерстяная ткань 70% шерсти"
+      ],
+      "tags": [
+        "зимнее пальто женское",
+        "утепленное пальто женское",
+        "шерстяное пальто женское",
+        "длинное зимнее пальто",
+        "пальто с акцентными плечами",
+        "пальто с широкими плечами",
+        "пальто с объемными плечами",
+        "трендовое зимнее пальто",
+        "дизайнерское женское пальто",
+        "пальто длиной 130 см",
+        "зимнее пальто макси",
+        "черное зимнее пальто женское",
+        "пальто женское  Old Many",
+        "черное пальто в елочку",
+        "пальто твид елочка",
+        "черно белое твидовое пальто",
+        "черно белое твидовое пальто",
+        "зимнее утепленное пальто СПб",
+        "шерстяное пальто Санкт-Петербург",
+        "пальто купить СПб",
+        "женское зимнее пальто СПб",
+        "длинное пальто купить СПб",
+        "пальто с акцентными плечами СПб",
+        "коричневое зимнее пальто СПб",
+        "магазин женских пальто СПб",
+        "магазин женских пальто СПб"
+      ]
+    },
+    {
+      "colors": [
+        {
+          "files": [
             "/assets/images/IMG_20261211_002801.jpg",
             "/assets/images/IMG_20261211_002800 (1).jpg",
             "/assets/images/IMG_20261211_002800.jpg",
@@ -14,6 +130,7 @@
             "/assets/images/IMG_20261211_002757.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "теплый серый",
           "available": true,
           "price": "14.990 ₽",
@@ -99,6 +216,7 @@
             "/assets/images/IMG_20261210_235651.jpg"
           ],
           "id": "burgundy",
+          "swatch": "",
           "label": "Бордовый",
           "available": true,
           "price": "18. 990 ₽",
@@ -188,6 +306,7 @@
             "/assets/images/IMG_20261210_224804.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Серо-Коричневый",
           "available": true,
           "price": "18. 990 ₽",
@@ -280,6 +399,7 @@
             "/assets/images/IMG_20261210_222914 — копия.jpg"
           ],
           "id": "beige",
+          "swatch": "",
           "label": "Бежевый",
           "available": true,
           "price": "",
@@ -302,6 +422,7 @@
             "/assets/images/IMG_20261210_222923.jpg"
           ],
           "id": "beige",
+          "swatch": "",
           "label": "Светло-бежевый",
           "available": true,
           "price": "",
@@ -324,6 +445,7 @@
             "/assets/images/IMG_20261210_222925.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "",
@@ -418,6 +540,7 @@
             "/assets/images/IMG_20261112_114607.jpg"
           ],
           "id": "powdermocha",
+          "swatch": "",
           "label": "Пудровый Мокко- с лёгким розовато-коричневым подтоном",
           "available": false,
           "price": "",
@@ -439,6 +562,7 @@
             "/assets/images/IMG_20261112_114610.jpg"
           ],
           "id": "pearlwhite",
+          "swatch": "",
           "label": "Pearl White — жемчужно-белый",
           "available": true,
           "price": "",
@@ -519,6 +643,7 @@
             "/assets/images/IMG_20261112_113957.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "11.990 ₽",
@@ -540,6 +665,7 @@
             "/assets/images/IMG_20261112_113629.jpg"
           ],
           "id": "white",
+          "swatch": "",
           "label": "Молочный",
           "available": true,
           "price": "",
@@ -642,6 +768,7 @@
             "/assets/images/IMG_20261102_170548.jpg"
           ],
           "id": "white",
+          "swatch": "",
           "label": "Белый",
           "available": false,
           "price": "",
@@ -665,6 +792,7 @@
             "/assets/images/IMG_20261102_170556.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Серый",
           "available": false,
           "price": "",
@@ -686,6 +814,7 @@
             "/assets/images/IMG_20261121_085539.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": false,
           "price": "",
@@ -788,6 +917,7 @@
             "/assets/images/IMG_20261030_194108.jpg"
           ],
           "id": "ugol",
+          "swatch": "",
           "label": "Уголь",
           "available": true,
           "price": "",
@@ -811,6 +941,7 @@
             "/assets/images/IMG_20261210_184527.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "коричневый",
           "available": true,
           "price": "16990",
@@ -908,6 +1039,7 @@
             "/assets/images/IMG_20261030_191235.jpg"
           ],
           "id": "ugol",
+          "swatch": "",
           "label": "Уголь",
           "available": false,
           "price": "",
@@ -929,6 +1061,7 @@
             "/assets/images/IMG_20261112_140518.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "коричневый",
           "available": false,
           "price": "",
@@ -1006,6 +1139,7 @@
         {
           "files": [],
           "id": "grey",
+          "swatch": "",
           "label": "Серый",
           "available": true,
           "price": "",
@@ -1021,6 +1155,7 @@
         {
           "files": [],
           "id": "milk",
+          "swatch": "",
           "label": "Молочный",
           "available": true,
           "price": "",
@@ -1109,6 +1244,7 @@
             "/assets/images/IMG_20261210_185528.jpg"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Черный",
           "available": true,
           "price": "10.990 ₽",
@@ -1135,6 +1271,7 @@
             "/assets/images/IMG_20261121_090026.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "12.990 ₽",
@@ -1221,6 +1358,7 @@
             "/assets/images/IMG_20261017_164556.jpg"
           ],
           "id": "beage",
+          "swatch": "",
           "label": "Бежевый",
           "available": true,
           "price": "",
@@ -1313,6 +1451,7 @@
             "/assets/images/IMG_20261017_165058.jpg"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Горький шоколад",
           "available": true,
           "price": "18. 990 ₽",
@@ -1334,6 +1473,7 @@
             "/assets/images/IMG_20261210_224757.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "17.990 ₽",
@@ -1419,6 +1559,7 @@
             "/assets/images/IMG_20261016_161056.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "12. 990 ₽",
@@ -1509,6 +1650,7 @@
             "/assets/images/IMG_20261210_212857.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Серый",
           "available": true,
           "price": "10.990 ₽",
@@ -1538,6 +1680,7 @@
             "/assets/images/IMG_20261210_210705.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "10.990 ₽",
@@ -1566,6 +1709,7 @@
             "/assets/images/IMG_20261210_211107.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Дымчатый Тауп",
           "available": true,
           "price": "9.990 ₽",
@@ -1654,6 +1798,7 @@
             "/assets/images/IMG_20261210_213934.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "коричневый",
           "available": true,
           "price": "15. 990 ₽",
@@ -1684,6 +1829,7 @@
             "/assets/images/IMG_20261210_214516.jpg"
           ],
           "id": "ugol",
+          "swatch": "",
           "label": "Уголь",
           "available": true,
           "price": "15.990 ₽",
@@ -1763,6 +1909,7 @@
             "/assets/images/IMG_20261016_161303 (1).jpg"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "",
@@ -1836,6 +1983,7 @@
             "/assets/images/IMG_20261017_173904.jpg"
           ],
           "id": "milk",
+          "swatch": "",
           "label": "Молочный",
           "available": false,
           "price": "",
@@ -1858,6 +2006,7 @@
             "/assets/images/IMG_20261017_173915.jpg"
           ],
           "id": "chokolate",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "",
@@ -1879,6 +2028,7 @@
             "/assets/images/IMG_20261017_173920.jpg"
           ],
           "id": "mokko",
+          "swatch": "",
           "label": "Мокко",
           "available": true,
           "price": "",
@@ -1900,6 +2050,7 @@
             "/assets/images/IMG_20261112_142257.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "насыщенный коричневый",
           "available": false,
           "price": "",
@@ -1927,6 +2078,7 @@
             "/assets/images/IMG_20261210_184533.jpg"
           ],
           "id": "beige",
+          "swatch": "",
           "label": "Светло-бежевый",
           "available": true,
           "price": "14.990 ₽",
@@ -2006,6 +2158,7 @@
             "/assets/images/IMG_20261005_182945.jpg"
           ],
           "id": "ivory",
+          "swatch": "",
           "label": "Айвори",
           "available": true,
           "price": "16.990 ₽",
@@ -2034,6 +2187,7 @@
             "/assets/images/IMG_20261016_161025.jpg"
           ],
           "id": "cream",
+          "swatch": "",
           "label": "Сливочный",
           "available": true,
           "price": "16.990 ₽",
@@ -2120,6 +2274,7 @@
             "/assets/images/IMG_20260925_180639.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "16 990 ₽",
@@ -2146,6 +2301,7 @@
             "/assets/images/IMG_20260925_180643.jpg"
           ],
           "id": "coal",
+          "swatch": "",
           "label": "уголь",
           "available": true,
           "price": "16.990 ₽",
@@ -2220,6 +2376,7 @@
             "/assets/images/IMG_20261027_193445.jpg"
           ],
           "id": "graphite",
+          "swatch": "",
           "label": "Темно-серый",
           "available": true,
           "price": "14 990 ₽",
@@ -2296,6 +2453,7 @@
             "/assets/images/AF8A5439-428E-494C-B1A6-D396EFC08E8C.WEBP"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "15 990 ₽",
@@ -2322,6 +2480,7 @@
             "/assets/images/2518253A-4077-47A0-8EF7-3B8E1084A161.WEBP"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Чёрный",
           "available": true,
           "price": "15 990 ₽",
@@ -2347,6 +2506,7 @@
             "/assets/images/4C94422C-8920-430E-8F12-0568000B2474.WEBP"
           ],
           "id": "bordeaux",
+          "swatch": "",
           "label": "Бордовый",
           "available": true,
           "price": "15 990 ₽",
@@ -2431,6 +2591,7 @@
             "/assets/images/CC42A5F1-85BA-41CA-B045-6A524F89613F.WEBP"
           ],
           "id": "beige",
+          "swatch": "",
           "label": "Бежевый",
           "available": true,
           "price": "",
@@ -2507,6 +2668,7 @@
             "/assets/images/AC83EF92-B4AB-49E8-8ABA-EAEE5DDF594C.WEBP"
           ],
           "id": "beige",
+          "swatch": "",
           "label": "Серо-бежевый",
           "available": true,
           "price": "",
@@ -2530,6 +2692,7 @@
             "/assets/images/DDAE0672-C38E-42FE-B666-FCF88E393102.WEBP"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Тёмно-серый",
           "available": true,
           "price": "",
@@ -2554,6 +2717,7 @@
             "/assets/images/B9BD340E-AC63-45DE-B14A-E6A979898685.WEBP"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "",
@@ -2617,6 +2781,7 @@
             "/assets/images/5DAD1D98-6D9B-4FA5-800D-CD1167599E5B.WEBP"
           ],
           "id": "cream",
+          "swatch": "",
           "label": "Бежево-кремовый",
           "available": true,
           "price": "",
@@ -2688,6 +2853,7 @@
             "/assets/images/5DDCDE64-54AB-4C86-B7A4-483E1F3A8464.WEBP"
           ],
           "id": "burgundy",
+          "swatch": "",
           "label": "Бордовый",
           "available": true,
           "price": "15 990 ₽",
@@ -2720,6 +2886,7 @@
             "/assets/images/B90B3E81-3C89-4CE3-A116-9A331C715B02.WEBP"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Чёрный",
           "available": true,
           "price": "15 990 ₽",
@@ -2752,6 +2919,7 @@
             "/assets/images/1299B644-FD53-41F9-A024-2810746F6466.WEBP"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "15 990 ₽",
@@ -2855,6 +3023,7 @@
             "/assets/images/44796EDD-A679-4C30-8C03-1FAC229504AB.WEBP"
           ],
           "id": "burgundy",
+          "swatch": "",
           "label": "Бордовый",
           "available": true,
           "price": "",
@@ -2877,6 +3046,7 @@
             "/assets/images/31E15F95-528A-45DC-B17D-A94816FFAA66.WEBP"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Чёрный",
           "available": true,
           "price": "",
@@ -2978,6 +3148,7 @@
             "/assets/images/IMG_20261020_144556.jpg"
           ],
           "id": "milk",
+          "swatch": "",
           "label": "Молочный",
           "available": true,
           "price": "15 990 ₽",
@@ -2999,6 +3170,7 @@
             "/assets/images/52A3C540-FCA4-4C2C-8891-E9ABD46858E3.WEBP"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Чёрный",
           "available": true,
           "price": "15 990 ₽",
@@ -3057,6 +3229,7 @@
             "/assets/images/catalog/demi-season/robe-coats/milky-aura/milk/milky-aura-milk-06.jpg"
           ],
           "id": "milk",
+          "swatch": "",
           "label": "Молочный",
           "available": true,
           "price": "",
@@ -3121,6 +3294,7 @@
             "/assets/images/IMG_20260918_222204.jpg"
           ],
           "id": "camel",
+          "swatch": "",
           "label": "Бежевый",
           "available": true,
           "price": "",
@@ -3142,6 +3316,7 @@
             "/assets/images/IMG_20260918_222001.jpg"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Черный",
           "available": true,
           "price": "",
@@ -3163,6 +3338,7 @@
             "/assets/images/IMG_20260918_222242.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Серый",
           "available": true,
           "price": "",
@@ -3185,6 +3361,7 @@
             "/assets/images/IMG_20260918_221956.jpg"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "16 990 ₽",
@@ -3212,6 +3389,7 @@
             "/assets/images/IMG_20260918_222223.jpg"
           ],
           "id": "graphite",
+          "swatch": "",
           "label": "Темно-серый",
           "available": true,
           "price": "",
@@ -3297,6 +3475,7 @@
             "/assets/images/IMG_20260918_222250.jpg"
           ],
           "id": "graphite",
+          "swatch": "",
           "label": "Тёмно-серый",
           "available": true,
           "price": "",
@@ -3375,6 +3554,7 @@
             "/assets/images/IMG_20261210_231557.jpg"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Чёрный",
           "available": true,
           "price": "18 990 ₽",
@@ -3397,6 +3577,7 @@
             "/assets/images/IMG_20261210_231548.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "18 990 ₽",
@@ -3419,6 +3600,7 @@
             "/assets/images/IMG_20261210_231602.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Серый",
           "available": true,
           "price": "",
@@ -3523,6 +3705,7 @@
             "/assets/images/catalog/demi-season/stand-collar/aura-chocolate/chocolate/aura-chocolate-chocolate-07-detail.jpg"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Шоколадный",
           "available": true,
           "price": "15 990 ₽",
@@ -3584,6 +3767,7 @@
             "/assets/images/catalog/demi-season/stand-collar/stand-graphite/graphite/stand-graphite-graphite-08-back.jpg"
           ],
           "id": "graphite",
+          "swatch": "",
           "label": "Графитовый",
           "available": true,
           "price": "",
@@ -3670,6 +3854,7 @@
             "/assets/images/catalog/demi-season/coat-jackets/tweed-blazer/grey/tweed-blazer-grey-05-back.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Серый",
           "available": true,
           "price": "7 990 ₽",
@@ -3729,6 +3914,7 @@
             "/assets/images/catalog/demi-season/coat-jackets/burgundy-blazer/burgundy/burgundy-blazer-burgundy-06-back.jpg"
           ],
           "id": "burgundy",
+          "swatch": "",
           "label": "Бордовый",
           "available": true,
           "price": "",
@@ -3793,6 +3979,7 @@
             "/assets/images/IMG_20261017_142304.jpg"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Шоколадный",
           "available": true,
           "price": "",
@@ -3880,6 +4067,7 @@
         {
           "files": [],
           "id": "black",
+          "swatch": "",
           "label": "Черный",
           "available": true,
           "price": "",
@@ -3895,6 +4083,7 @@
         {
           "files": [],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "",
@@ -3979,6 +4168,7 @@
             "/assets/images/catalog/winter/straight/winter-straight-20/black/winter-straight-20-black-06.jpg"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Чёрный",
           "available": true,
           "price": "14 990 ₽",
@@ -4067,6 +4257,7 @@
             "/assets/images/IMG_20261017_170000.jpg"
           ],
           "id": "black",
+          "swatch": "",
           "label": "Чёрный",
           "available": true,
           "price": "",
@@ -4147,6 +4338,7 @@
             "/assets/images/IMG_20261210_200035.jpg"
           ],
           "id": "burgundy",
+          "swatch": "",
           "label": "фиолетвый",
           "available": true,
           "price": "10. 990 ₽",
@@ -4174,6 +4366,7 @@
             "/assets/images/IMG_20261210_200118.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "коричневый",
           "available": true,
           "price": "9.990 ₽",
@@ -4265,6 +4458,7 @@
             "/assets/images/IMG_20261017_165122.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "Серый",
           "available": true,
           "price": "10.990 ₽",
@@ -4291,6 +4485,7 @@
             "/assets/images/IMG_20261017_165113.jpg"
           ],
           "id": "nude",
+          "swatch": "",
           "label": "Нюдовый персиковый",
           "available": true,
           "price": "10.990 ₽",
@@ -4318,6 +4513,7 @@
             "/assets/images/IMG_20261018_153809.jpg"
           ],
           "id": "white",
+          "swatch": "",
           "label": "Белый",
           "available": true,
           "price": "10.990 ₽",
@@ -4346,6 +4542,7 @@
             "/assets/images/IMG_20261018_155414.jpg"
           ],
           "id": "chocolate",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "12.990 ₽",
@@ -4373,6 +4570,7 @@
             "/assets/images/IMG_20261210_225255 — копия.jpg"
           ],
           "id": "mokko",
+          "swatch": "",
           "label": "ЭКОШУБА ПОД ПЕСЕЦ «ДЫМЧАТЫЙ ТАУП»",
           "available": true,
           "price": "8.990 ₽",
@@ -4441,6 +4639,7 @@
             "/assets/images/IMG_20261210_194625.jpg"
           ],
           "id": "milk",
+          "swatch": "",
           "label": "белый",
           "available": true,
           "price": "17.990 ₽",
@@ -4467,6 +4666,7 @@
             "/assets/images/IMG_20261210_195019.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "коричневый",
           "available": true,
           "price": "17. 990 ₽",
@@ -4493,6 +4693,7 @@
             "/assets/images/IMG_20261210_235703.jpg"
           ],
           "id": "beige",
+          "swatch": "",
           "label": "Темно-бежевый",
           "available": true,
           "price": "",
@@ -4560,6 +4761,7 @@
             "/assets/images/IMG_20261210_192143.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "коричневый",
           "available": true,
           "price": "13.990 ₽",
@@ -4589,6 +4791,7 @@
             "/assets/images/IMG_20261210_192209.jpg"
           ],
           "id": "powdermocha",
+          "swatch": "",
           "label": "Пудровый мокко",
           "available": true,
           "price": "14.990 ₽",
@@ -4677,6 +4880,7 @@
             "/assets/images/IMG_20261210_190453.jpg"
           ],
           "id": "brown",
+          "swatch": "",
           "label": "Коричневый",
           "available": true,
           "price": "6 990 ₽",
@@ -4704,6 +4908,7 @@
             "/assets/images/IMG_20261210_190507.jpg"
           ],
           "id": "grey",
+          "swatch": "",
           "label": "серо-голубой",
           "available": true,
           "price": "6.990 ₽",
